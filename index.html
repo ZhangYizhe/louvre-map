@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <title>卢浮宫活点地图</title>
 <meta name="claude:search" content="卢浮宫参观用的互动活点地图，首页可选两个页面，藏品名称中英双语。游览路线：脚印沿 22 站走动，点上一站、下一站带路，看过可以打卡，每站有照片、简介和中文维基百科链接。重点藏品：像地图应用一样选当前位置和想去的藏品，在全馆四层平面图上画出走法。红墙底色配米白展厅，手机单手可用。也可称作卢浮宫导览地图或馆内导航。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7a1712">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%237a1712%22/%3E%3Cpath d=%22M256 226 448 446H64z%22 fill=%22%23f8efe4%22/%3E%3Cpath d=%22M256 226 448 446H256z%22 fill=%22%23e8cfba%22/%3E%3Cg fill=%22%23c8301f%22%3E%3Cpath transform=%22translate%28208 392%29 rotate%2818%29 scale%286.600%29%22 d=%22M0-7C3.200-7 4.200-3.600 3.600-1 3.200 1 2.400 1.800 2.400 3.600 2.400 5.900 1.300 7 0 7S-2.400 5.900-2.400 3.600C-2.400 1.800-3.200 1-3.600-1-4.200-3.600-3.200-7 0-7z%22/%3E%3Cpath transform=%22translate%28296 342%29 rotate%286%29 scale%286.600%29%22 d=%22M0-7C3.200-7 4.200-3.600 3.600-1 3.200 1 2.400 1.800 2.400 3.600 2.400 5.900 1.300 7 0 7S-2.400 5.900-2.400 3.600C-2.400 1.800-3.200 1-3.600-1-4.200-3.600-3.200-7 0-7z%22/%3E%3C/g%3E%3Cpath d=%22M256 262C208 204 172 174 172 128a84 84 0 0 1 168 0C340 174 304 204 256 262z%22 fill=%22%23ffd035%22 stroke=%22%237a1712%22 stroke-width=%2215%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%22256%22 cy=%22128%22 r=%2232%22 fill=%22%232a0a07%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap" media="print" onload="this.media='all'">
 <style>
 /* 卢浮宫红厅的墙色铺满全页，展厅是墙上的米白色块，黄色只给 Boss 和“你要去的地方” */
-:root{color-scheme:light;--wall:#7a1712;--deep:#4d0c09;--mass:#99281d;--room:#f8efe4;--ink:#2a0a07;--soft:#6d4a41;--boss:#ffd035;--red:#c8301f;--line:#e2cfbf;--bar:54px;--big:"ZCOOL QingKe HuangYou","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+:root{color-scheme:light;--wall:#7a1712;--deep:#4d0c09;--mass:#99281d;--room:#f8efe4;--ink:#2a0a07;--soft:#6d4a41;--boss:#ffd035;--red:#c8301f;--line:#e2cfbf;--sat:env(safe-area-inset-top,0px);--bar:calc(54px + var(--sat));--big:"ZCOOL QingKe HuangYou","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{height:100%;background:var(--wall)}
-body{height:100%;margin:0;background:var(--wall);color:var(--room);font:16px/1.65 "PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body{height:100%;margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:var(--wall);color:var(--room);font:16px/1.65 "PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
 .fix,.fix body{overflow:hidden}
 h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.1;margin:0;letter-spacing:.02em}
 p{margin:0}a{color:inherit;text-underline-offset:3px}
@@ -24,8 +25,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 <body>
 
 <style>
-.hero{padding:22px 16px 18px;max-width:1360px;margin:auto}
-.hero h1{font-size:clamp(38px,9vw,64px)}
+.hero{display:flex;align-items:center;gap:14px;padding:calc(20px + var(--sat)) 16px 16px;max-width:1360px;margin:auto}
+.hero h1{font-size:clamp(34px,8.600vw,60px)}.hero svg{flex:none;width:clamp(50px,13vw,76px);height:auto}
 .doors{display:grid;gap:12px;max-width:1360px;margin:auto;padding:0 16px 28px}
 .door{position:relative;display:grid;align-content:end;height:max(210px,33vh);border-radius:20px;overflow:hidden;text-decoration:none;background:var(--deep);isolation:isolate}
 .door img{position:absolute;z-index:-2;transition:transform .6s ease}
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 @media(min-width:760px){.doors{grid-template-columns:1fr 1fr}.door{height:max(380px,56vh)}}
 </style>
 <div id="home">
-  <div class="hero"><h1>卢浮宫活点地图</h1></div>
+  <div class="hero"><svg viewBox="52 26 408 428" aria-hidden="true"><path d="M256 226 448 446H64z" fill="#f8efe4"/><path d="M256 226 448 446H256z" fill="#e8cfba"/><g fill="#c8301f"><path transform="translate(208 392) rotate(18) scale(6.600)" d="M0-7C3.200-7 4.200-3.600 3.600-1 3.200 1 2.400 1.800 2.400 3.600 2.400 5.900 1.300 7 0 7S-2.400 5.900-2.400 3.600C-2.400 1.800-3.200 1-3.600-1-4.200-3.600-3.200-7 0-7z"/><path transform="translate(296 342) rotate(6) scale(6.600)" d="M0-7C3.200-7 4.200-3.600 3.600-1 3.200 1 2.400 1.800 2.400 3.600 2.400 5.900 1.300 7 0 7S-2.400 5.900-2.400 3.600C-2.400 1.800-3.200 1-3.600-1-4.200-3.600-3.200-7 0-7z"/></g><path d="M256 262C208 204 172 174 172 128a84 84 0 0 1 168 0C340 174 304 204 256 262z" fill="#ffd035" stroke="#7a1712" stroke-width="15" stroke-linejoin="round"/><circle cx="256" cy="128" r="32" fill="#2a0a07"/></svg><h1>卢浮宫活点地图</h1></div>
   <div class="doors">
     <a class="door d1" href="#tour"><img data-pic="victory" alt=""><svg viewBox="0 0 200 70" fill="none" aria-hidden="true"><path d="M4 60H60V26H128V52H190" stroke="#c8301f" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g fill="#2a0a07"><circle cx="4" cy="60" r="4"/><circle cx="60" cy="26" r="7" fill="#c8301f"/><circle cx="128" cy="52" r="7" fill="#c8301f"/><circle cx="188" cy="52" r="10" fill="#ffd035" stroke="#2a0a07" stroke-width="2"/></g></svg>
       <div><h2>游览路线</h2><p>22 站，脚印带你从金字塔走到丘比特之吻</p><p><i class="meter pbar"></i>已打卡 <span class="cnt">0 / 22 站</span></p></div></a>
@@ -57,7 +58,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
 .cols h3{font-size:23px;margin-bottom:8px}.cols ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
 #tips{background:var(--deep)}
-footer{padding:26px 16px 40px;font-size:14px;max-width:1360px;margin:auto;display:grid;gap:8px;opacity:.92}
+footer{padding:26px 16px calc(40px + env(safe-area-inset-bottom,0px));font-size:14px;max-width:1360px;margin:auto;display:grid;gap:8px;opacity:.92}
 </style>
 <section class="band" id="day"><div>
   <h2>1 月 11 日，周一</h2>
@@ -98,7 +99,7 @@ footer{padding:26px 16px 40px;font-size:14px;max-width:1360px;margin:auto;displa
 </div>
 
 <style>
-.nav{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;background:var(--wall);max-width:1360px;margin:auto}
+.nav{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:var(--sat) 10px 0 16px;background:var(--wall);max-width:1360px;margin:auto}
 .nav h1{font-size:27px}
 .mwrap{position:relative}.burger{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;padding:0}
 .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2.500px;border-radius:2px;background:currentColor;transition:transform .28s,background .2s}.burger i::before,.burger i::after{content:""}.burger i::before{transform:translateY(-7px)}.burger i::after{transform:translateY(4.500px)}
@@ -192,7 +193,8 @@ details.stop{background:var(--room);color:var(--ink);border-radius:14px;overflow
 .stop h3{font-size:23px}.stop small{font-size:14px;color:var(--soft);display:block;line-height:1.4;margin-top:3px}
 .rno{text-align:right;font:400 24px/1 var(--big)}.rno span{display:block;font:13px/1.3 system-ui,sans-serif;color:var(--soft);margin-top:4px}
 .stop.done .pic{background:#d8c5b7;color:#8d7468;--c2:#d8c5b7}.stop.done h3{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
-.stop{transition:box-shadow .4s}.stop.cur{box-shadow:0 0 0 3px var(--boss)}
+details.stop{position:relative}.rim{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;border-radius:14px;box-shadow:inset 0 0 0 3px var(--boss);opacity:0;transition:opacity .4s;pointer-events:none}.cur .rim{opacity:1}
+.stop.leave{overflow:visible}.stop.leave::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:var(--lh);background:var(--room)}
 .in{padding:4px 16px 16px;display:grid;gap:10px}
 .way{background:#f0dccb;border-radius:10px;padding:10px 12px;font-weight:600}
 .in ul{margin:0;padding-left:1.15em;display:grid;gap:6px}
@@ -381,11 +383,14 @@ figure{margin:0 -16px;background:#2a0a07;color:#f3dccb}figure img{display:block;
 .drop i,.wk i{font-style:normal;display:block;font-size:14px;line-height:1.3}.wk i{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.dest .en{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3;margin:2px 0 3px}
 em{font-style:normal;font-size:13px;color:var(--red);white-space:nowrap}.none{padding:16px 10px;color:var(--soft)}
 #find .map{flex:1;min-height:170px}
-.sheet{flex:none;background:var(--room);color:var(--ink);border-radius:18px 18px 0 0;margin-top:-14px;position:relative;z-index:3;padding:14px 0 14px;max-height:46%;overflow-y:auto;overscroll-behavior:contain;transition:opacity .17s;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}.sheet[data-v=route]{max-height:52%;padding-bottom:env(safe-area-inset-bottom,0px)}.sheet.sw{opacity:0}
+.sheet{flex:none;background:var(--room);color:var(--ink);border-radius:18px 18px 0 0;margin-top:-14px;position:relative;z-index:3;padding:14px 0 14px;max-height:46%;overflow-y:auto;overscroll-behavior:contain;transition:opacity .17s;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}.sheet[data-v=route],.sheet[data-v=info]{max-height:52%;padding-bottom:0}.sheet.sw{opacity:0}
 .sh{display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px;min-height:32px}.sh h2{font-size:23px}.sh button{text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:36px;padding:0}
-.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 16px 4px;scroll-padding:16px}
+.sheet,.drop{scrollbar-width:thin;scrollbar-color:#c9a693 transparent}
+.rail{scrollbar-width:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 16px 4px;scroll-padding:16px}
 .wk{flex:none;width:112px;scroll-snap-align:start;text-align:left;padding:0;display:grid;align-content:start;line-height:1.3}.wk img{width:112px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:12px;background:#ead3c1;margin-bottom:6px}.wk b{font-weight:600;font-size:15px}.wk span{font-size:13px;color:var(--soft)}.wk.shut img{filter:grayscale(.9);opacity:.75}
-.dest{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:0 16px;align-items:start}.dest:not(:has(img)){grid-template-columns:minmax(0,1fr)}
+.dest{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:0 16px;align-items:start}.dest:not(:has(img)){grid-template-columns:minmax(0,1fr)}.dest{position:relative}.dest>div{padding-right:30px}.dest .x{position:absolute;right:6px;top:-8px;width:44px;height:44px;padding:0;font-size:24px;line-height:1;color:var(--soft)}
+.intro{margin:12px 16px 0;display:grid;gap:6px;font-size:16px;line-height:1.6}.intro [lang=en]{font-size:15px;line-height:1.5;color:var(--soft)}.sum{margin:10px 16px 0;font-weight:600}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:0 16px}.head:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}.head img{width:52px;height:52px;object-fit:cover;object-position:50% 20%;border-radius:10px}.head h2{font-size:23px}.head .wh{font-size:14px;line-height:1.4;color:var(--soft)}.quit{border-radius:10px;background:#ead3c1;padding:0 14px}
 .dest img{width:92px;height:104px;object-fit:cover;object-position:50% 20%;border-radius:12px}.dest h2{font-size:26px}.dest p{font-size:14px;line-height:1.4;color:var(--soft)}.dest .wh{color:var(--ink);font-weight:600;font-size:15px;margin-top:2px}
 .warn{margin:10px 16px 0;padding:8px 12px;border-radius:10px;background:var(--red);color:#fff;font-size:15px;line-height:1.45}.near{margin:12px 16px 0;font-weight:600}
 .steps{margin:10px 0 0;padding:0 10px 6px;list-style:none;counter-reset:s}.steps li{position:relative;counter-increment:s}
@@ -396,11 +401,11 @@ em{font-style:normal;font-size:13px;color:var(--red);white-space:nowrap}.none{pa
 .steps .now button{background:#f0d6c0}.steps .now b{font-weight:700}.steps .now button::before{background:var(--red);color:#fff}
 .steps .past button{opacity:.62}.steps .past button::before{content:"✓"}
 .steps .fin2 button::before{background:var(--boss);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
-.go{display:flex;gap:10px;padding:10px 16px 14px;position:sticky;bottom:0;background:var(--room);margin-top:4px;z-index:2}.go button{border-radius:11px;background:#ead3c1;min-height:48px;font-weight:600}.go .up{flex:1}.go .down,.go .here{flex:1.4}.go .down{background:var(--boss)}.go .up:disabled{opacity:.45;cursor:default}.go i{font-style:normal;margin-right:6px}.go .wiki{flex:none;width:48px;height:48px}.go .here{background:var(--ink);color:#fff}
+.go{display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--room);margin-top:4px;z-index:2}.go button{border-radius:11px;background:#ead3c1;min-height:48px;font-weight:600}.go .up{flex:1}.go .down,.go .here{flex:1.4}.go .down,.go .start{background:var(--boss)}.go .start{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}.go .start svg{width:20px;height:20px}.go .up:disabled{opacity:.45;cursor:default}.go i{font-style:normal;margin-right:6px}.go .wiki{flex:none;width:48px;height:48px}.go .here{background:var(--ink);color:#fff}
 @media(min-width:900px),(min-width:640px) and (max-height:520px){
  .body{display:grid;grid-template-columns:min(400px,44%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);max-width:1360px;width:100%;margin:auto;gap:0 16px;padding:0 16px 16px}
  .panel{padding:0 0 12px;grid-column:1}.drop{left:0;right:0}#find .map{grid-column:2;grid-row:1/3;border-radius:16px}
- .sheet,.sheet[data-v=route]{grid-column:1;grid-row:2;max-height:none;margin:0;border-radius:16px}.rail{flex-wrap:wrap;overflow:visible}
+ .sheet,.sheet[data-v=route],.sheet[data-v=info]{grid-column:1;grid-row:2;max-height:none;margin:0;border-radius:16px}.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:16px 12px;overflow:visible}.wk{width:auto}.wk img{width:100%;height:auto;aspect-ratio:1}
 }
 </style>
 <div id="find" hidden>
@@ -584,7 +589,7 @@ psyche:'<path d="M20 22C10 16 6 9 7 3c8 1 14 7 16 15zM27 21c6-7 12-11 19-11 0 8-
 const stops=[...document.querySelectorAll('.stop')];
 for(const d of stops){
   const s=d.firstElementChild,h=s.firstElementChild,{k,r,l}=d.dataset;
-  s.innerHTML=`<span class="pic"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${A[d.id]}</svg></span><span>${h.outerHTML}<small>${k}</small></span><span class="rno">${r}<span>${l}</span></span>`;
+  s.innerHTML=`<span class="pic"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${A[d.id]}</svg></span><span>${h.outerHTML}<small>${k}</small></span><span class="rno">${r}<span>${l}</span></span><i class="rim" aria-hidden="true"></i>`;
   const [wt,wn]=d.dataset.w.split('=');
   d.lastElementChild.insertAdjacentHTML('beforeend',`<div class="act"><button class="tick" data-id="${d.id}">打卡</button><a class="wiki" href="https://zh.wikipedia.org/zh-cn/${encodeURIComponent(wt)}" target="_blank" rel="noopener" aria-label="在新页面打开维基百科：${wn}" title="维基百科：${wn}">W</a></div>`);
 }
@@ -613,18 +618,26 @@ const paint=()=>{const i=O.indexOf(st.cur),n=st.done.length;
   clearTimeout(nt);if($('#now b').textContent===nm||calm)put();else{$('#now').classList.add('sw');nt=setTimeout(put,180)}
   $('#prev').disabled=!i;$('#prev').style.opacity=i?1:.4;$('#next').textContent=i===O.length-1?(st.done.includes(st.cur)?'已通关':'通关'):'看完了，走';marks();save()};
 
-/* 卡片：收起、展开、滚动在同一段动画里完成 */
-let an=0;const ease=p=>p*p*(3-2*p),inn=d=>d.querySelector('.in');
-const slide=(to,scroll)=>{cancelAnimationFrame(an);const y0=to?.getBoundingClientRect().top,mv=[];
-  for(const d of stops){const want=d===to;d.classList.toggle('cur',want);if(!want&&!d.open)continue;
-    const h0=d.getBoundingClientRect().height,o0=d.open?+(inn(d).style.opacity||1):0;d.open=true;d.style.height='auto';const h1=want?d.offsetHeight:d.firstElementChild.offsetHeight;d.style.height=h0+'px';mv.push({d,want,h0,h1,o0})}
-  const bar=$('#tour header').offsetHeight,top=bar+(matchMedia('(min-width:900px)').matches?12:$('#stage').offsetHeight+14);let follow=scroll&&!!to;
-  const stop=()=>{follow=false};for(const n of ['wheel','touchmove'])addEventListener(n,stop,{passive:true,once:true});
-  const put=p=>{const q=ease(p);for(const {d,want,h0,h1,o0} of mv){d.style.height=h0+(h1-h0)*q+'px';inn(d).style.opacity=want?o0+(1-o0)*Math.min(1,q*1.15):o0*(1-Math.min(1,q*1.6))}
-    if(follow)scrollBy({top:to.getBoundingClientRect().top-(y0+(top-y0)*q),behavior:'instant'})};
-  const end=()=>{an=0;for(const {d,want} of mv){if(!want)d.open=false;d.style.height='';inn(d).style.opacity=''}for(const n of ['wheel','touchmove'])removeEventListener(n,stop)};
-  if(calm){put(1);return end()}
-  const far=follow?Math.abs(top-y0):0,ms=Math.min(1100,650+far*.25);let t0=0;const f=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/ms);put(p);if(p<1)an=requestAnimationFrame(f);else end()};an=requestAnimationFrame(f)};
+/* 卡片切换：先把最终版面和滚动位置一次排好，再把每张卡从原来的位置平移过来。
+   动画期间不改高度、不滚动页面，手机上不会抖 */
+const ease=p=>p*p*(3-2*p),inn=d=>d.querySelector('.in'),rim=d=>d.querySelector('.rim');let done=null;
+const cutAt=b=>`inset(0px 0px ${b.toFixed(2)}px 0px round 14px)`;
+const shown=d=>{const r=d.getBoundingClientRect(),c=getComputedStyle(d).clipPath,n=c&&c.startsWith('inset')?c.split('round')[0].match(/-?[\d.]+/g).map(Number):null;return {t:r.top,h:n?r.height-(n[2]??n[0]):r.height}};
+const slide=(to,scroll)=>{const seek=$('.seek'),all=[seek,...stops],was=new Map(all.map(d=>[d,shown(d)])),op=new Map(stops.filter(d=>d.open).map(d=>[d,+getComputedStyle(inn(d)).opacity]));
+  done?.();
+  const leave=stops.filter(d=>d!==to&&d.open);
+  for(const d of stops)d.classList.toggle('cur',d===to);if(to)to.open=true;
+  if(calm)for(const d of leave)d.open=false;else for(const d of leave){d.style.setProperty('--lh',was.get(d).h+'px');d.style.height=d.firstElementChild.offsetHeight+'px';d.classList.add('leave')}
+  if(scroll&&to){const top=$('#tour header').offsetHeight+(matchMedia('(min-width:900px)').matches?12:$('#stage').offsetHeight+14);scrollBy({top:Math.round(to.getBoundingClientRect().top-top),behavior:'instant'})}
+  if(calm)return;
+  const run=[],mv=all.map(d=>{const r=d.getBoundingClientRect();return {d,a:was.get(d),t:r.top,h:r.height}}),H=innerHeight,far=to?Math.abs(was.get(to).t-to.getBoundingClientRect().top):0;
+  const o={duration:Math.min(900,560+far*.2),easing:'cubic-bezier(.45,.05,.25,1)',fill:'both'},play=(e,k)=>{const n=e.animate(k,o);run.push(n);return n};
+  for(const {d,a,t,h} of mv){const dy=a.t-t;if(Math.min(a.t,t)>H||Math.max(a.t+a.h,t+h)<0)continue;
+    if(Math.abs(dy)>.5)play(d,{transform:[`translate3d(0,${dy.toFixed(2)}px,0)`,'translate3d(0,0,0)']});
+    if(Math.abs(a.h-h)>.5){play(d,{clipPath:[cutAt(h-a.h),cutAt(0)]});if(d!==seek)play(rim(d),{height:[a.h+'px',h+'px']})}}
+  if(to)play(inn(to),{opacity:[op.get(to)??0,1]});for(const d of leave)play(inn(d),{opacity:[op.get(d)??1,0]});
+  const end=done=()=>{if(done!==end)return;done=null;for(const d of leave){d.open=false;d.style.height='';d.classList.remove('leave')}for(const n of run)n.cancel()};
+  Promise.all(run.map(n=>n.finished)).then(end,()=>{})};
 for(const d of document.querySelectorAll('.qa')){let id=0;d.firstElementChild.addEventListener('click',e=>{e.preventDefault();cancelAnimationFrame(id);const up=!d.classList.contains('up'),p=d.lastElementChild,h0=d.offsetHeight,o0=d.open?+(p.style.opacity||1):0;d.classList.toggle('up',up);d.open=true;d.style.height='auto';
   const h1=up?d.offsetHeight:d.firstElementChild.offsetHeight,end=()=>{d.open=up;d.style.height='';p.style.opacity=''};if(calm)return end();d.style.height=h0+'px';p.style.opacity=o0;let t0=0;
   const f=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/380),q=ease(k);d.style.height=h0+(h1-h0)*q+'px';p.style.opacity=o0+((up?1:0)-o0)*q;if(k<1)id=requestAnimationFrame(f);else end()};id=requestAnimationFrame(f)})}
@@ -723,6 +736,67 @@ rolin:["Madonna of Chancellor Rolin","Jan van Eyck"],
 eras:["Portrait of Erasmus","Hans Holbein the Younger"],
 fran:["Portrait of Francis I","Jean Clouet"],
 jean:["Portrait of John II the Good","Unknown artist"]};
+/* 介绍：[中文, 英文] */
+const INTRO={
+mona:['画在杨木板上，高 77 厘米，宽 53 厘米。一般认为画的是佛罗伦萨商人的妻子丽莎·盖拉尔迪尼。1911 年失窃，两年后找回，从此家喻户晓。','Painted on poplar wood, probably a portrait of Lisa Gherardini. Its theft in 1911 made it world famous.'],
+victory:['胜利女神尼姬（Nike）落在船头的一刻，1863 年在萨莫色雷斯岛发现。连船形底座高 5.57 米，头和手臂已经缺失。','Nike, goddess of victory, alights on the prow of a ship. Found on Samothrace in 1863.'],
+venus:['古希腊大理石像，高 2.04 米，1820 年在米洛斯岛发现。一般认为是爱神阿佛洛狄忒，也就是罗马神话里的维纳斯。','A Greek marble found on Milos in 1820, usually identified as Aphrodite.'],
+lib:['画的是 1830 年七月革命中巴黎街头的起义。举着三色旗的女子不是真实人物，她代表自由。','The Paris uprising of July 1830, led by a woman who stands for Liberty.'],
+coro:['宽 9.79 米，画的是 1804 年巴黎圣母院的加冕礼。画面定格在拿破仑为约瑟芬戴冠，教皇坐在他身后。','The ceremony at Notre-Dame in 1804, at the moment Napoleon crowns Josephine.'],
+raft:['取材于 1816 年的真实海难：约 150 人被留在木筏上，获救时只剩 15 人。浪漫主义绘画的代表作。','Based on a real shipwreck of 1816: about 150 people were left on the raft and 15 were rescued alive.'],
+cana:['宽 9.94 米，是馆内尺寸最大的画，挂在《蒙娜丽莎》对面。画的是基督在婚宴上把水变成酒的故事。','The largest painting in the museum, facing the Mona Lisa. Christ turns water into wine at a wedding.'],
+psyche:['取自丘比特与普赛克的神话：普赛克陷入昏睡，丘比特用吻唤醒了她。新古典主义雕塑的代表作。','Cupid wakes the sleeping Psyche with a kiss. A masterpiece of Neoclassical sculpture.'],
+slaves:['为教皇尤利乌斯二世的陵墓雕刻，没有完成，最后也没有用上。一尊扭身挣扎，另一尊像陷入沉睡。','Carved for the tomb of Pope Julius II, left unfinished and never used there.'],
+nymph:['青铜浮雕，宽 4.09 米，为枫丹白露宫的大门订制。画面是斜倚的宁芙和鹿、野猪、猎犬。','A bronze relief made for the gate of the Château de Fontainebleau.'],
+botti:['湿壁画，画维纳斯和美惠三女神向一位年轻女子赠礼。原在佛罗伦萨附近的一座别墅，1873 年重新发现。','Frescoes from a villa near Florence, rediscovered in 1873. Venus and the Graces bring gifts to a young woman.'],
+gold:['金底木板蛋彩画，高 4.27 米。金色背景来自拜占庭传统，人物的体积感已经接近后来的文艺复兴。','Tempera on a gold ground, 4.27 m high. Byzantine in form, with a new sense of volume.'],
+giot:['来自比萨圣方济各教堂的祭坛画。主画面是圣方济各在山上领受圣痕，下方三幅小画讲他的生平。','An altarpiece from the church of San Francesco in Pisa, with three scenes from the saint’s life below.'],
+ang:['为菲耶索莱的圣多米尼克修道院所作。基督在高台上为圣母加冕，四周围满天使和圣徒。','Painted for the convent of San Domenico in Fiesole. Christ crowns the Virgin among angels and saints.'],
+seb:['圣徒被绑在古罗马柱子上，身中多箭。画家用低视点和废墟细节，让人物看起来像一尊雕像。','The saint is tied to a Roman column. The low viewpoint makes him look like a statue.'],
+leo:['圣母、圣婴、小圣约翰和天使坐在岩洞里，手势彼此呼应。另一个版本在伦敦国家美术馆。','The Virgin, two infants and an angel in a rocky cave. A second version is in the National Gallery, London.'],
+anne:['圣安妮、圣母和圣婴三代人叠坐在一起，圣婴伸手抱住羔羊。达芬奇画了很多年，始终没有完成。','Saint Anne, the Virgin and the Child with a lamb. Leonardo worked on it for years and left it unfinished.'],
+jb:['圣约翰从暗处浮现，微笑着用手指向天空。达芬奇的晚期作品，明暗过渡非常柔和。','A late work by Leonardo. The saint emerges from the dark, smiling and pointing to heaven.'],
+jard:['拉斐尔在佛罗伦萨时期所作。圣母坐在草地上，身边是圣婴和小圣约翰，三人组成稳定的三角形。','From Raphael’s Florentine years. The Virgin, the Child and the young Saint John form a calm pyramid.'],
+carav:['为罗马一座教堂订制。圣母被画成一具真实的遗体，教会拒收了这幅画，1671 年由路易十四购入。','Refused by the church that ordered it, because the Virgin looks like a real corpse.'],
+gant:['提香早期的肖像画，画中人的身份没有定论。黑衣和暗背景之间，只有脸和双手被照亮。','An early portrait by Titian. Only the face and hands stand out; the sitter’s identity is uncertain.'],
+turner:['透纳的晚年作品，景物几乎融进光线里。同一区域还有康斯太勃尔的风景画。','A late Turner in which the landscape almost dissolves into light.'],
+marat:['法国大革命领袖马拉 1793 年在浴缸中遇刺，大卫是他的朋友。这幅出自大卫的工作室，原作在布鲁塞尔。','Marat was murdered in his bath in 1793. This is a workshop version; the original is in Brussels.'],
+hor:['罗马的荷拉斯三兄弟向父亲宣誓，为罗马出战。1785 年展出后，成为新古典主义绘画的代表作。','Three Roman brothers swear to fight for their city. A defining work of Neoclassical painting.'],
+sab:['萨宾妇女冲进战场，隔开自己的罗马丈夫和前来复仇的父兄。大卫在大革命之后画下这个和解的主题。','The Sabine women step between their Roman husbands and their own fathers and brothers.'],
+oda:['由拿破仑的妹妹、那不勒斯王后卡罗琳订制。画家有意拉长了腰背，当时的评论家说她多了几节脊椎。','Ordered by Napoleon’s sister Caroline. Critics complained that the figure had too many vertebrae.'],
+jaffa:['画拿破仑 1799 年在雅法看望染上鼠疫的士兵。由拿破仑订制的宣传画，用来平息他下令毒死病人的传闻。','Napoleon visits plague-stricken soldiers in 1799. He ordered the picture to improve his image.'],
+sard:['取材于拜伦的剧作。亚述国王兵败，下令在自己死前毁掉所有财宝、马匹和侍从。','Inspired by Byron’s play. The defeated king orders everything he owns destroyed before he dies.'],
+apo:['1661 年火灾后重建，由勒布伦为路易十四主持装饰。天顶中央是德拉克洛瓦的《阿波罗战胜巨蟒》。照片里的珠宝展柜已经撤走。','Rebuilt for Louis XIV after a fire in 1661. The central ceiling is by Delacroix. The jewel cases in the photo are gone.'],
+pied:['一个跛足的那不勒斯男孩扛着拐杖微笑，手里的字条用拉丁文请求施舍。','A boy from Naples smiles with his crutch on his shoulder. The note in his hand asks for alms.'],
+mad:['椴木彩绘雕像，长发披身，也叫“美丽的德国女子”。绕到背后可以看到同样完整的雕刻。','Painted limewood, also known as “La Belle Allemande”. It is carved in the round, so look at the back too.'],
+cyc:['来自希腊基克拉迪群岛的大理石头像，脸上只雕出鼻子。造型极简，20 世纪的艺术家很受它启发。','A marble head from the Cyclades with only the nose carved. Its simplicity inspired modern artists.'],
+sphinx:['粉红花岗岩雕成，长 4.8 米，在埃及塔尼斯的阿蒙神庙遗址发现。年代有争议，几位法老先后在上面刻了自己的名字。','Pink granite, 4.8 m long, found at Tanis. Several pharaohs carved their names on it.'],
+cary:['四尊女像托着一座阳台，用雕像代替石柱的做法源自古希腊神庙。所在的侧翼是卢浮宫现存最早的地上建筑。','Four female figures carry a balcony, an idea taken from Greek temples.'],
+herm:['仿希腊原作的罗马大理石像。从背后看像熟睡的女子，绕到正面才发现兼有两性特征。大理石床垫是贝尼尼后来加的。','A Roman copy of a Greek work. Bernini added the marble mattress in the 17th century.'],
+epoux:['陶制，在意大利切尔韦泰里出土。夫妻二人斜倚在宴会卧榻上，像在参加一场宴席。','Terracotta, from Cerveteri in Italy. The couple recline together as if at a banquet.'],
+scribe:['彩绘石灰岩，1850 年在萨卡拉出土。眼睛用水晶镶嵌，手里展开一卷莎草纸，身份至今不明。','Painted limestone from Saqqara, with inlaid crystal eyes. We do not know who he was.'],
+arch:['来自波斯国王大流士一世在苏萨的宫殿，用彩色釉面砖拼成，画的是一队持长矛、背弓箭的卫士。','Glazed bricks from the palace of Darius I at Susa, showing a line of guards with spears and bows.'],
+jos:['圣约瑟在夜里钻木头，少年耶稣举着蜡烛。整幅画只有这一处光源，烛光透过了孩子的手指。','Joseph works at night while the young Jesus holds the candle, the only light in the picture.'],
+pier:['意大利喜剧里的丑角皮埃罗，接近真人大小，垂手正对观众。身后的同伴在热闹，只有他安静站着。旧名《吉尔》。','The clown of Italian comedy, almost life-size, stands still while his companions carry on behind him.'],
+raie:['一条剖开的鳐鱼挂在厨房里，旁边是受惊的猫。夏尔丹凭它在 1728 年进入皇家绘画学院。','A gutted ray hangs in a kitchen beside a startled cat. It won Chardin his place in the Royal Academy.'],
+lock:['男子伸手去推门闩，女子靠在他怀里。一束斜光照亮两人，左边大半幅是凌乱的床。','A man reaches for the bolt while a woman leans against him. Half of the picture is an unmade bed.'],
+baig:['安格尔 28 岁在罗马所作，只画了背影。名字来自曾经的收藏者瓦平松。','Painted in Rome when Ingres was 28. It is named after a former owner.'],
+turc:['安格尔在 82 岁时完成，后来把方形画面改成圆形。前景弹琴的背影来自他早年的《瓦平松的浴女》。','Finished when Ingres was 82. The figure seen from behind repeats his Valpinçon Bather.'],
+ham:['黑色玄武岩石碑，高 2.25 米，刻着约 282 条法律。顶端是国王站在太阳神沙玛什面前。1901 至 1902 年在苏萨出土。','A basalt stele, 2.25 m high, with about 282 laws. At the top the king stands before the sun god Shamash.'],
+bull:['守卫亚述国王萨尔贡二世的宫殿大门，人头、牛身、鹰翅。每只有五条腿，正面看站立，侧面看在行走。','Guardians of the palace of Sargon II. Five legs make them stand from the front and walk from the side.'],
+ebih:['马里王国的总管，双手合十祈祷。雪花石膏雕成，眼睛镶着青金石，1934 年在叙利亚的伊什塔尔神庙出土。','An official of Mari at prayer. Alabaster with lapis lazuli eyes, found in Syria in 1934.'],
+marly:['路易十五为马利城堡订制，两匹烈马和驯马人。后来立在香榭丽舍大街入口，1984 年移入室内，那里现在是复制品。','Made for Louis XV’s château at Marly, later moved to the Champs-Élysées, where copies stand today.'],
+milon:['古希腊摔跤手米隆想徒手掰开树干，手被夹住，遭狮子袭击。为凡尔赛宫的花园所作。','The Greek wrestler’s hand is trapped in a tree as a lion attacks. Made for the gardens of Versailles.'],
+pot:['八名戴黑色兜帽的送葬者，用肩膀扛着勃艮第总管菲利普·波特的石棺板。来自西多修道院。','Eight hooded mourners carry the effigy of a Burgundian nobleman. From the abbey of Cîteaux.'],
+nap:['第二帝国时期建成的接待套房，金饰、红丝绒和水晶吊灯都保留着。后来由财政部使用，1989 年才搬出。','State rooms of the Second Empire with their original décor. The Ministry of Finance used them until 1989.'],
+lace:['维米尔尺寸最小的作品之一，高约 24 厘米。人物和手指很清晰，前景的彩线却虚化成一团。','One of Vermeer’s smallest paintings, about 24 cm high. The threads in front are blurred like a photograph.'],
+bath:['拔示巴手里拿着大卫王召她入宫的信，侍女在为她洗脚。伦勃朗画的是她读信后的犹豫。','Bathsheba holds King David’s letter. Rembrandt shows the moment she thinks it over.'],
+money:['丈夫在称钱币，妻子停下翻祈祷书的手去看。桌上的小圆镜映出窗户和画外的人。','The husband weighs coins and his wife looks up from her prayer book. A small mirror shows what lies outside the picture.'],
+rolin:['勃艮第大臣尼古拉·罗兰跪在圣母面前，两人同样大小。拱廊外的城市、河流和小人都画得极细。','The Burgundian chancellor kneels before the Virgin. Look for the tiny city and river beyond the arches.'],
+eras:['人文主义学者伊拉斯谟侧身低头写字。霍尔拜因和他相识，画过好几幅他的肖像。','The humanist scholar Erasmus at his desk. Holbein knew him and painted him several times.'],
+fran:['法国国王弗朗索瓦一世，达芬奇晚年的赞助人。宽大的丝绸衣袖几乎占满画面。','The king who invited Leonardo to France. His silk sleeves almost fill the picture.'],
+jean:['常被看作法国现存最早的独立肖像画，金色背景上只有国王的侧脸。','Often described as the earliest surviving independent portrait in France.']};
+
 const WE={D:'Denon',S:'Sully',R:'Richelieu'},wing=w=>`${W[w]} ${WE[w]}`;
 const two=(by,e)=>{if(!e)return by;const p=by.split(' · ');p[0]+=' '+e;return p.join(' · ')};
 const A=[
@@ -797,11 +871,11 @@ const src=id=>pics[id]||document.getElementById(id)?.querySelector('img')?.getAt
 const where=o=>o.t==='spot'?o.by:`${o.r}${/\d/.test(o.r)?' 厅':'间'} · ${wing(o.w)} · ${o.lv} 层`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-let st={from:'@hall',to:'',i:0};
-try{const o=JSON.parse(localStorage.getItem('louvre-find')||'{}');if(byId(o.from))st.from=o.from;if(o.to&&byId(o.to)){st.to=o.to;st.i=+o.i||0}}catch{}
+let st={from:'@hall',to:'',i:0,nav:0};
+try{const o=JSON.parse(localStorage.getItem('louvre-find')||'{}');if(byId(o.from))st.from=o.from;if(o.to&&byId(o.to)){st.to=o.to;st.i=+o.i||0;st.nav=o.nav?1:0}}catch{}
 const save=()=>{try{localStorage.setItem('louvre-find',JSON.stringify(st))}catch{}};
 
-const map=LV.makeMap($('.map'),[2,1,0,-1],{time:5200,all:[[0,-10,-90],[0,900,460]],onPick:m=>pickNode(m.dataset.k),back:()=>st.to&&steps.length?step(st.i,true):draw(),onFloor:l=>map.fly(map.box([[l,60,-60],[l,890,450]])) });
+const map=LV.makeMap($('.map'),[2,1,0,-1],{time:5200,bottom:24,all:[[0,-10,-90],[0,900,460]],onPick:m=>pickNode(m.dataset.k),back:()=>st.to&&st.nav?step(st.i,true):st.to?(map.setAway(false),map.setLv(byId(st.to).lv),map.focus([N[byId(st.to).k]],330)):draw(),onFloor:l=>map.fly(map.box([[l,60,-60],[l,890,450]])) });
 /* 藏品按位置归组，一处一个圆点 */
 const at={};for(const a of A)(at[a.k]??=[]).push(a);
 const mk={},el=map.el;
@@ -822,7 +896,7 @@ const GATE={den:'德农馆',sul:'叙利馆',ric:'黎塞留馆'};
 const stepsOf=(ids,t)=>{const out=[],lab=k=>LR[k]||GATE[k]||(k==='hall'?'hall':''),end=ids.length-1;let s=0,i=1,land=false;
   while(i<=end){const k=ids[i],p=ids[i-1];
     if(!land&&N[k][0]!==N[p][0]){const nm=stair(p,k);let j=i;while(j<end&&N[ids[j+1]][0]!==N[ids[j]][0]&&stair(ids[j],ids[j+1])===nm)j++;
-      const l=N[ids[j]][0];out.push({s:ids.slice(s,i),t:`走${nm}${l>N[p][0]?'上':'下'}到 ${l} 层`});s=i=j;land=true;continue}
+      const l=N[ids[j]][0];out.push({s:ids.slice(s,i),go:1,t:`走${nm}${l>N[p][0]?'上':'下'}到 ${l} 层`});s=i=j;land=true;continue}
     land=false;const b=lab(k);if(!b||(!out.length&&b===lab(ids[0]))){i++;continue}
     let e=i;while(e<end&&N[ids[e+1]][0]===N[k][0]&&lab(ids[e+1])===b)e++;if(e===end)break;
     const see=ids.slice(i,e+1).flatMap(x=>at[x]||[]).filter(a=>a.id!==t.id).map(a=>a.n);
@@ -837,13 +911,19 @@ const swapSheet=fn=>{if(calm||!sheet.firstChild)return fn();sheet.classList.add(
 const draw=(anim=true)=>{const f=byId(st.from),t=byId(st.to);
   for(const k in mk){mk[k].classList.toggle('on',!!t&&t.k===k)}
   place(you,f?.k);place(flag,t?.k);save();fill();
-  if(!t){cur=[];steps=[];st.i=0;map.clear();swapSheet(()=>shelf(A,`重点藏品 ${A.length} 件`));map.setAway(false);if(f){map.setLv(f.lv);map.focus([N[f.k]],520)}return}
+  if(!t){cur=[];steps=[];st.i=st.nav=0;map.clear();swapSheet(()=>shelf(A,`重点藏品 ${A.length} 件`));map.setAway(false);if(f){map.setLv(f.lv);map.focus([N[f.k]],520)}return}
   cur=f?path(f.k,t.k,EF,MON):[t.k];steps=stepsOf(cur,t);if(!(st.i<steps.length))st.i=0;
-  const late=!t.shut&&cur.some(k=>MON.has(k)),im=src(t.id),same=f&&f.k===t.k,wiki=t.wiki?`<a class="wiki" href="https://zh.wikipedia.org/zh-cn/${encodeURIComponent(t.wiki)}" target="_blank" rel="noopener" aria-label="在新页面打开维基百科：${esc(t.n)}">W</a>`:'';
-  swapSheet(()=>{sheet.dataset.v='route';sheet.innerHTML=`<div class="dest">${im?`<img src="${im}" alt="${esc(t.n)}">`:''}<div><h2>${esc(t.n)}</h2><p class="en" lang="en">${esc(t.en)}</p><p>${esc(t.t==='room'?'':t.by)}</p><p class="wh">${where(t)}</p>${t.fr?`<p class="fr2">法语名：${esc(t.fr)}</p>`:''}</div></div>
-    ${t.shut?'<p class="warn">这个展厅 1 月 11 日（周一）不开放。</p>':late?'<p class="warn">途中有周一关闭的展厅，请按现场指示绕行。</p>':''}
-    ${same?'<p class="near">就在你所在的展厅附近，四周找一找。</p>':`<ol class="steps">${steps.map((s,i)=>`<li${s.fin?' class="fin2"':''}><button data-i="${i}"><b>${s.t}</b>${s.see?.length?`<small>这里有${s.see.slice(0,3).map(esc).join('、')}${s.see.length>3?` 等 ${s.see.length} 件`:''}</small>`:''}</button></li>`).join('')}</ol>`}
-    <div class="go">${same?'':'<button class="up"><i aria-hidden="true">↑</i>上一步</button><button class="down"><i aria-hidden="true">↓</i>下一步</button>'}<button class="here"${same?'':' hidden'}>我到了</button>${wiki}</div>`;sheet.scrollTop=0;mark(false)});
+  const late=!t.shut&&cur.some(k=>MON.has(k)),im=src(t.id),same=f&&f.k===t.k;if(same)st.nav=0;
+  const warn=t.shut?'<p class="warn">这个展厅 1 月 11 日（周一）不开放。</p>':late?'<p class="warn">途中有周一关闭的展厅，请按现场指示绕行。</p>':'';
+  if(!st.nav){save();const lifts=steps.filter(s=>s.go).length;map.clear();map.setAway(false);lastL=t.lv;map.setLv(t.lv);map.focus([N[t.k]],same?250:330);
+    /* 先看介绍，点了按钮才开始带路 */
+    return swapSheet(()=>{sheet.dataset.v='info';sheet.innerHTML=`<div class="dest">${im?`<img src="${im}" alt="${esc(t.n)}">`:''}<div><h2>${esc(t.n)}</h2><p class="en" lang="en">${esc(t.en)}</p><p>${esc(t.t==='room'?'':t.by)}</p><p class="wh">${where(t)}</p>${t.fr?`<p class="fr2">法语名：${esc(t.fr)}</p>`:''}</div><button class="x" aria-label="关闭，回到全部藏品">×</button></div>
+      ${warn}${INTRO[t.id]?`<div class="intro"><p>${INTRO[t.id][0]}</p><p lang="en">${INTRO[t.id][1]}</p></div>`:''}
+      ${same?'<p class="near">就在你所在的展厅附近，四周找一找。</p>':`<p class="sum">从${esc(f.n)}出发，${steps.length} 步${lifts?`，上下楼 ${lifts} 次`:''}</p>`}
+      <div class="go">${same?'<button class="here">我到了</button>':'<button class="start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.500l7.500 3L13.500 21z"/></svg>开始导航</button>'}${t.wiki?`<a class="wiki" href="https://zh.wikipedia.org/zh-cn/${encodeURIComponent(t.wiki)}" target="_blank" rel="noopener" aria-label="在新页面打开维基百科：${esc(t.n)}">W</a>`:''}</div>`;sheet.scrollTop=0})}
+  swapSheet(()=>{sheet.dataset.v='route';sheet.innerHTML=`<div class="head">${im?`<img src="${im}" alt="">`:''}<div><h2>${esc(t.n)}</h2><p class="wh">${where(t)}</p></div><button class="quit">结束</button></div>${warn}
+    <ol class="steps">${steps.map((s,i)=>`<li${s.fin?' class="fin2"':''}><button data-i="${i}"><b>${s.t}</b>${s.see?.length?`<small>这里有${s.see.slice(0,3).map(esc).join('、')}${s.see.length>3?` 等 ${s.see.length} 件`:''}</small>`:''}</button></li>`).join('')}</ol>
+    <div class="go"><button class="up"><i aria-hidden="true">↑</i>上一步</button><button class="down"><i aria-hidden="true">↓</i>下一步</button><button class="here" hidden>我到了</button></div>`;sheet.scrollTop=0;mark(false)});
   step(st.i,true)};
 /* 走到第 i 步：地图只走这一段，清单同步高亮 */
 let steps=[],lastL=null;
@@ -853,14 +933,15 @@ const mark=(smooth=true)=>{const li=[...sheet.querySelectorAll('.steps li')];if(
   if(!smooth&&!st.i)return;const a=li[st.i],r=sheet.getBoundingClientRect(),b=a.getBoundingClientRect(),g=sheet.querySelector('.go').offsetHeight;
   sheet.scrollTo({top:sheet.scrollTop+b.top-r.top-Math.max(8,(sheet.clientHeight-g-b.height)/2),behavior:smooth&&!calm?'smooth':'instant'})};
 const step=(i,first)=>{if(!steps[i])return;st.i=i;save();const s=steps[i].s,l=N[s[0]][0];place(you,s[0]);map.walk(s,250,cur);if(!first&&l!==lastL)map.hint(`现在是 ${l} 层`);lastL=l;if(!first)mark()};
-const setTo=id=>{st.to=id;st.i=0;draw()};
+const setTo=id=>{st.to=id;st.i=st.nav=0;draw()};
 const pickNode=k=>{const l=at[k];if(l.length===1)return setTo(l[0].id);map.setAway(true);map.fly(map.box([N[k]],220));swapSheet(()=>shelf(l,`${LB[k]} 厅，${l.length} 件`,true))};
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('wk'))return setTo(b.dataset.id);
   if(b.classList.contains('x')){st.to='';return draw()}
   if(b.classList.contains('here')){st.from=st.to;st.to='';map.hint('已把当前位置设为 '+byId(st.from).n);return draw()}
+  if(b.classList.contains('start')){st.nav=1;st.i=0;return draw()}if(b.classList.contains('quit')){st.nav=st.i=0;return draw()}
   if(b.classList.contains('up'))return step(st.i-1);if(b.classList.contains('down'))return step(st.i+1);if(b.dataset.i)step(+b.dataset.i)});
-addEventListener('keydown',e=>{if($('.map').closest('#find').hidden||!steps.length||act||e.target.closest('input'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();step(st.i+(e.key==='ArrowDown'?1:-1))}});
+addEventListener('keydown',e=>{if($('.map').closest('#find').hidden||!st.nav||act||e.target.closest('input'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();step(st.i+(e.key==='ArrowDown'?1:-1))}});
 
 /* 搜索框 + 下拉 */
 const inp={from:$('#qFrom'),to:$('#qTo')},menu=$('.drop');let act='',hot=-1,opts=[];
@@ -879,16 +960,16 @@ const list=()=>{const box=inp[act],raw=box.dataset.typed?box.value:'';const g=se
 const vv=window.visualViewport,fit=()=>{if(act)menu.style.maxHeight=Math.max(150,(vv?vv.height+vv.offsetTop:innerHeight)-menu.getBoundingClientRect().top-10)+'px'};vv?.addEventListener('resize',fit);
 const open=k=>{act=k;inp[k].dataset.typed='';$('.panel').dataset.act=k;menu.hidden=false;inp[k].setAttribute('aria-expanded','true');list();fit();setTimeout(()=>inp[k].select(),0)};
 const close=()=>{if(!act)return;const k=act;act='';inp[k].setAttribute('aria-expanded','false');inp[k].dataset.typed='';menu.hidden=true;$('.panel').dataset.act='';fill()};
-const choose=o=>{const k=act;inp[k].blur();close();st[k]=o.id;st.i=0;if(k==='from'&&!st.to){draw();return}draw()};
+const choose=o=>{const k=act;inp[k].blur();close();st[k]=o.id;st.i=st.nav=0;if(k==='from'&&!st.to){draw();return}draw()};
 for(const k in inp){const e=inp[k];e.addEventListener('focus',()=>open(k));e.addEventListener('input',()=>{e.dataset.typed='1';if(act!==k){act=k;menu.hidden=false}list()});
   e.addEventListener('keydown',v=>{if(v.key==='Escape'){e.blur();close()}if(v.key==='ArrowDown'||v.key==='ArrowUp'){v.preventDefault();hot=(hot+(v.key==='ArrowDown'?1:-1)+opts.length)%Math.max(1,opts.length);menu.querySelectorAll('[role=option]').forEach((x,i)=>{x.setAttribute('aria-selected',i===hot);if(i===hot)x.scrollIntoView({block:'nearest'})});e.setAttribute('aria-activedescendant','o'+hot)}if(v.key==='Enter'&&opts.length){v.preventDefault();choose(opts[Math.max(0,hot)])}});}
 menu.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
 menu.addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)choose(opts[+l.dataset.i])});
 document.addEventListener('pointerdown',e=>{if(act&&!e.target.closest('#find .panel')){inp[act].blur();close()}});
-$('.flip').onclick=e=>{if(!st.to)return map.hint('先选一个目的地');[st.from,st.to]=[st.to,st.from];st.i=0;e.currentTarget.classList.toggle('r');draw()};
+$('.flip').onclick=e=>{if(!st.to)return map.hint('先选一个目的地');[st.from,st.to]=[st.to,st.from];st.i=st.nav=0;e.currentTarget.classList.toggle('r');draw()};
 $('.clr').onclick=()=>{st.to='';draw()};
 let opened=false;
-return {A,src,open(){if(opened)return;opened=true;map.setLv(byId(st.from).lv);map.focus(map.all(),undefined,true);draw()}}})();
+return {A,src,intro:INTRO,open(){if(opened)return;opened=true;map.setLv(byId(st.from).lv);map.focus(map.all(),undefined,true);draw()}}})();
 
 </script>
 <script>
